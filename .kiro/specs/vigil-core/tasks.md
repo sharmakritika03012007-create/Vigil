@@ -2,7 +2,7 @@
 
 Priorities: **P0** is the playable demo and must be finished first. **P1** is polish that makes it memorable. **P2** is optional and the first thing to cut. After finishing each task, append one line to `KIRO_NOTES.md` as the steering requires.
 
-- [ ] 1. Project setup and tooling (P0)
+- [-] 1. Project setup and tooling (P0)
   - Scaffold Vite + React + TypeScript in the repo root without removing `.kiro`, `LICENSE` or `README.md`.
   - Install `vitest` and `fast-check`; keep the dependency list as in `tech.md`.
   - Add npm scripts: `dev`, `build`, `test` (`vitest run`), `lint`, `validate:questions` (`node scripts/validate-questions.mjs`), `check:tokens` (`node scripts/check-tokens.mjs`).
