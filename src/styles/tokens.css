@@ -1,0 +1,18 @@
+/* Vigil design tokens. The only place raw colour values are allowed.
+   Values from .kiro/steering/design-system.md; update there first, then here. */
+:root {
+  --void: #050806;       /* page background, text on lamp buttons */
+  --teal-900: #0b1f1d;   /* cards, panels */
+  --teal-700: #163632;   /* borders on panels, hover surfaces */
+  --lamp: #f2c97d;       /* accent, focus rings, progress, primary buttons */
+  --lamp-core: #fff1d0;  /* glow highlights */
+  --carpet: #6b4a32;     /* decorative warm tone */
+  --bone: #e9e3d2;       /* primary text */
+  --bone-dim: #a9a595;   /* secondary text */
+  --blood: #8c1d1d;      /* decoration only, never for text */
+  --blood-text: #e07a6e; /* wrong-answer text and icons */
+  --dawn-1: #f6b26b;     /* dawn gradient start */
+  --dawn-2: #fbe3b5;     /* dawn gradient end */
+  --bone-15: rgb(233 227 210 / 15%); /* dimmed bone for tracks and borders */
+  --lamp-25: rgb(242 201 125 / 25%); /* lamp border on the question card */
+}

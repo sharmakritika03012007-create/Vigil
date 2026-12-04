@@ -1,0 +1,16 @@
+# KIRO_NOTES
+
+Running log of how Kiro was used to build Vigil. One line per spec task: date, Kiro feature used, what it did.
+
+- 2026-10-31 — spec task execution — completed project setup and tooling.
+- 2026-10-31 — spec task execution — implemented game types, constants and checkAnswer (task 2.1).
+- 2026-10-31 — spec task execution — implemented the pure game reducer and initialState with example tests (task 4.1).
+- 2026-10-31 — spec task execution — wrote fast-check property tests for reducer invariants 1, 3 and 6 (task 4.2, deadline scope); build, lint and all 23 tests pass.
+- 2026-10-31 — spec task execution — built the Corridor component and corridor.css fear table (crossfades, flicker, one-shot dip/shake/wash, lunge, calm mode); build, test, lint and check:tokens all pass (task 6).
+- 2026-10-31 · spec task execution · Task 7 (HUD): built src/components/Hud.tsx (night label, dawn progress bar, cross indicator with held/used states, accessible 48px settings button) with styles in components.css, added the --bone-15 token, removed unused .title-screen rules from base.css; build, tests, lint and check:tokens all pass.
+2026-01-15 - Spec task execution - Built the QuestionCard component (prompt, countdown bar, options, numeric input) with styles in components.css and a new --lamp-25 token; added static-render and key-mapping tests; build, test, lint and check:tokens all pass.
+2026-01-15 - Spec task execution - Task 8.2: built src/game/voice.ts (fixed ghost lines, injected rng) with unit tests, and the FeedbackPanel component (Display-font result line with icon plus word, ghost line, explanation, right answer, auto-focused Continue) with styles in components.css; build, test, lint and check:tokens all pass.
+2026-01-16 - Spec task execution - Task 10 (App wiring): rewrote App.tsx around useReducer/gameReducer (menu -> night -> feedback -> end placeholder), added NightSelect, a minimal EndScreen, useQuestionTimer (25 s, pause, single expiry), announce.ts for the aria-live region, with static-render and wording tests; build, test, lint, check:tokens and validate:questions all pass.
+2026-01-16 - Spec task execution - Task 12 (End screens): replaced the EndScreen placeholder with the full possessed (veil follows the 400 ms lunge, 800 ms calm fade, "It has you.") and survived (dawn gradient from the top right, corridor-0 with brightness 1.1, summary with correct count, haunted-cleared and last-question explanation, Next night / Replay / Menu) endings; Corridor gains a survived state; build, test (55), lint and check:tokens all pass.
+2026-01-17 - Spec task execution - Checkpoint pass, scope change: removed the question timer entirely (deleted src/components/useQuestionTimer.ts and its App wiring); QuestionCard keeps secondsTotal/secondsLeft props but hides the countdown bar when no timer drives it, so questions now advance only on answers; the reducer keeps its tested timedOut handling.
+2026-01-17 - Spec task execution - Core-loop consolidation: verified NightSelect -> night (Corridor + Hud + QuestionCard) -> FeedbackPanel -> EndScreen with core questions in file order, no haunted/settings/audio; reducer Properties 1, 3 and 6 (fear range, cross absorbs, survived) all pass in src/game/reducer.pbt.test.ts; build, test (56), lint, check:tokens and validate:questions all pass.

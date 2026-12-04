@@ -1,0 +1,760 @@
+/* Component styles: HUD, question card, options, feedback, screens. */
+
+/* ------------------------------------------------------------------ */
+/* HUD (top bar)                                                       */
+/* ------------------------------------------------------------------ */
+
+/* Fixed over the stage, full width, with breathing room at the edges. */
+.hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  pointer-events: none; /* re-enabled per interactive child below */
+}
+
+/* Night label: "NIGHT I · 3 / 6". */
+.hud-label {
+  margin: 0;
+  color: var(--bone);
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* 4 px dawn bar. Track is bone at 15 percent. */
+.hud-progress {
+  flex: 1;
+  height: 4px;
+  min-width: 48px;
+  background: var(--bone-15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.hud-progress-fill {
+  width: var(--progress, 0%);
+  height: 100%;
+  background: linear-gradient(90deg, var(--dawn-1), var(--dawn-2));
+  border-radius: 2px;
+  transition: width 400ms ease-in-out;
+}
+
+/* Cross indicator. */
+.hud-cross {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--bone-dim);
+  opacity: 0.5;
+  transition: color 300ms ease-in-out, opacity 300ms ease-in-out,
+    transform 300ms ease-in-out;
+}
+
+.hud-cross svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* Earned: glows lamp while held. */
+.hud-cross.is-held {
+  color: var(--lamp);
+  opacity: 1;
+  filter: drop-shadow(0 0 4px var(--lamp));
+}
+
+/* Used: scales up and fades over 400 ms, then the parent clears the flag. */
+@keyframes cross-use {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.hud-cross.is-used {
+  animation: cross-use 400ms ease-in-out forwards;
+}
+
+/* Settings button: secondary outlined bone, 48 px touch target. */
+.hud-settings {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: transparent;
+  color: var(--bone);
+  border: 1px solid var(--bone);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 150ms ease-in-out, color 150ms ease-in-out;
+}
+
+.hud-settings svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.hud-settings:hover {
+  border-color: var(--lamp);
+  color: var(--lamp);
+}
+
+.hud-settings:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Placeholder label over the stage (removed when the night view lands) */
+/* ------------------------------------------------------------------ */
+
+.stage-label {
+  position: fixed;
+  inset: auto 0 12vh 0;
+  margin: 0;
+  text-align: center;
+  color: var(--bone-dim);
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Question card (lower third of the stage)                            */
+/* ------------------------------------------------------------------ */
+
+/* teal-900 at 85% opacity, lamp border at 25%, radius 12px. The card sits
+   in the lower third of the stage, over the empty carpet. */
+.question-card {
+  position: fixed;
+  left: 50%;
+  bottom: 6dvh;
+  transform: translateX(-50%);
+  width: min(520px, 92vw);
+  padding: 20px 20px 18px;
+  background: color-mix(in srgb, var(--teal-900) 85%, transparent);
+  border: 1px solid var(--lamp-25);
+  border-radius: 12px;
+  z-index: 25;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 40%);
+}
+
+/* Countdown bar across the top of the card, inside the padding. */
+.question-countdown {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 12px 12px 0 0;
+  background: var(--bone-15);
+  overflow: hidden;
+}
+
+.question-countdown-fill {
+  height: 100%;
+  background: var(--lamp);
+  transition: width 250ms linear;
+}
+
+/* Last 5 seconds: blood-text colour, pulse by scale only. */
+.question-countdown.is-urgent .question-countdown-fill {
+  background: var(--blood-text);
+}
+
+.question-countdown.is-urgent {
+  animation: countdown-pulse 500ms ease-in-out infinite;
+}
+
+@keyframes countdown-pulse {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(1.03);
+  }
+}
+
+/* Question text: 20px, 22px on desktop. */
+.question-prompt {
+  margin: 0 0 14px;
+  font-size: 20px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--bone);
+}
+
+@media (min-width: 900px) {
+  .question-prompt {
+    font-size: 22px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Options                                                              */
+/* ------------------------------------------------------------------ */
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Full-width buttons, min 48px tall. */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-family: var(--font-ui);
+  font-size: 18px;
+  color: var(--bone);
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--teal-700);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 150ms ease-in-out, background 150ms ease-in-out;
+}
+
+/* The digit hint on the left, mirroring the 1-4 keyboard keys. */
+.option-key {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bone-dim);
+  border: 1px solid var(--bone-15);
+  border-radius: 6px;
+}
+
+.option-text {
+  flex: 1;
+}
+
+.option:hover:not(:disabled),
+.option:focus-visible {
+  border-color: var(--lamp);
+  outline: 2px solid var(--lamp);
+  outline-offset: 2px;
+}
+
+.option:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+/* Correct marking: check, the word "Correct", lamp border. */
+.option.is-correct {
+  border-color: var(--lamp);
+  opacity: 1;
+}
+
+.option.is-correct .option-key {
+  color: var(--lamp);
+  border-color: var(--lamp-25);
+}
+
+/* Wrong marking: cross, "Incorrect", blood-text. */
+.option.is-wrong {
+  border-color: var(--blood-text);
+  opacity: 1;
+}
+
+.option.is-wrong .option-key {
+  color: var(--blood-text);
+  border-color: var(--blood-text);
+}
+
+/* Icon plus word, never colour alone. */
+.option-mark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.option-mark svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.option.is-correct .option-mark {
+  color: var(--lamp);
+}
+
+.option.is-wrong .option-mark {
+  color: var(--blood-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Numeric input                                                        */
+/* ------------------------------------------------------------------ */
+
+.numeric-form {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* Large, auto-focused input; the comma-or-dot handling happens in
+   checkAnswer, so the raw string travels to the parent untouched. */
+.numeric-input {
+  flex: 1;
+  min-height: 48px;
+  padding: 8px 14px;
+  font-family: var(--font-ui);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--bone);
+  background: transparent;
+  border: 1px solid var(--teal-700);
+  border-radius: 8px;
+}
+
+.numeric-input:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 2px;
+  border-color: var(--lamp);
+}
+
+.numeric-input::placeholder {
+  color: var(--bone-dim);
+  opacity: 0.6;
+}
+
+.numeric-input:disabled {
+  opacity: 0.6;
+}
+
+/* Primary button: lamp background, void text. */
+.btn-primary {
+  min-height: 48px;
+  padding: 10px 22px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--void);
+  background: var(--lamp);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 150ms ease-in-out;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--lamp-core);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 2px;
+}
+
+.btn-primary:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* ------------------------------------------------------------------ */
+/* Feedback panel (after each answer)                                  */
+/* ------------------------------------------------------------------ */
+
+/* Same surface language as the question card, sitting over the stage. */
+.feedback-panel {
+  position: fixed;
+  left: 50%;
+  bottom: 6dvh;
+  transform: translateX(-50%);
+  width: min(520px, 92vw);
+  padding: 22px 20px 20px;
+  background: color-mix(in srgb, var(--teal-900) 85%, transparent);
+  border: 1px solid var(--lamp-25);
+  border-radius: 12px;
+  z-index: 25;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 40%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Result line: Display font, icon plus word. Lamp for correct. */
+.feedback-result {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.feedback-result.is-correct {
+  color: var(--lamp);
+}
+
+/* Wrong: blood-text, with the cross icon and the word "Incorrect". */
+.feedback-result.is-wrong {
+  color: var(--blood-text);
+}
+
+.feedback-result-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.feedback-result-word {
+  /* Word alone would be enough for screen readers; the icon is decoration. */
+}
+
+/* Ghost line: quiet, italic Display, bone-dim. */
+.feedback-ghost {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-style: italic;
+  color: var(--bone-dim);
+  line-height: 1.4;
+}
+
+/* The right answer, shown only after a miss. */
+.feedback-answer {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-ui);
+}
+
+.feedback-answer-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--bone-dim);
+}
+
+.feedback-answer-value {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--lamp);
+}
+
+/* Explanation: regular UI text, bone. */
+.feedback-explanation {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--bone);
+}
+
+/* Continue button: primary (lamp background, void text), 48px tall.
+   Reuses .btn-primary; this only adds the panel spacing. */
+.feedback-continue {
+  align-self: stretch;
+  margin-top: 4px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Secondary button (outlined bone)                                    */
+/* ------------------------------------------------------------------ */
+
+.btn-secondary {
+  min-height: 48px;
+  padding: 10px 22px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--bone);
+  background: transparent;
+  border: 1px solid var(--bone);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 150ms ease-in-out, color 150ms ease-in-out;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--lamp);
+  color: var(--lamp);
+}
+
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Night select (title screen)                                         */
+/* ------------------------------------------------------------------ */
+
+/* Centred over the safe corridor, within the visually hidden-friendly
+   overlay stack. */
+.night-select {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+}
+
+.night-select-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 8vw, 56px);
+  letter-spacing: 0.18em;
+  color: var(--bone);
+  text-transform: uppercase;
+  /* A faint lamp glow behind the title, like the corridor behind it. */
+  text-shadow: 0 0 24px var(--lamp-25);
+}
+
+.night-select-tag {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--bone-dim);
+}
+
+.night-select-nights {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.night-select-start {
+  min-width: 220px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 15px;
+}
+
+.night-select-hint {
+  margin: 10px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+/* ------------------------------------------------------------------ */
+/* End screens (task 12)                                               */
+/* ------------------------------------------------------------------ */
+
+/* Full-screen overlay above the stage. The possessed screen's black
+   comes from the veil child so the corridor lunge stays visible first. */
+.end-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.end-screen.is-possessed {
+  background: transparent;
+}
+
+.end-screen.is-survived {
+  background: color-mix(in srgb, var(--void) 70%, transparent);
+}
+
+/* Timing vars: the possessed veil follows the lunge (400 ms, or the
+   800 ms calm fade); the copy then fades in. Survived copy arrives
+   with the dawn. */
+.end-screen.is-possessed {
+  --veil-duration: 400ms;
+  --end-delay: 400ms;
+}
+
+.end-screen.is-possessed.is-calm {
+  --veil-duration: 800ms;
+  --end-delay: 800ms;
+}
+
+.end-screen.is-survived {
+  --veil-duration: 0ms;
+  --end-delay: 300ms;
+}
+
+/* Possessed veil: transparent, then black fills it in step with the
+   corridor's lunge (or the calm fade). */
+.end-screen-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--void);
+  opacity: 0;
+  animation: end-veil-in var(--veil-duration, 400ms) ease-in forwards;
+}
+
+@keyframes end-veil-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Survived: a warm dawn gradient grows from the top right over 1.2 s. */
+.end-screen-dawn {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    225deg,
+    var(--dawn-2) 0%,
+    var(--dawn-1) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  animation: end-dawn-in 1.2s ease-in forwards;
+}
+
+@keyframes end-dawn-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* The copy, above the veil or dawn layer, fading in on arrival. */
+.end-screen-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  animation: end-body-in 400ms ease-out var(--end-delay, 400ms) forwards;
+}
+
+@keyframes end-body-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.end-screen-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 8vw, 56px);
+  color: var(--bone);
+}
+
+.end-screen.is-survived .end-screen-title {
+  color: var(--dawn-2);
+  /* A soft lamp glow, like the corridor behind the title screen. */
+  text-shadow: 0 0 24px var(--lamp-25);
+}
+
+.end-screen.is-possessed .end-screen-title {
+  color: var(--blood-text);
+}
+
+.end-screen-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.end-screen-line {
+  margin: 0;
+  font-size: 16px;
+  color: var(--bone);
+}
+
+.end-screen.is-possessed .end-screen-line {
+  color: var(--bone-dim);
+}
+
+/* The last question's explanation, shown once the night is survived. */
+.end-screen-explanation {
+  margin: 10px auto 0;
+  max-width: 46ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--bone-dim);
+  font-style: italic;
+}
+
+.end-screen-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Reduced motion: the veil matches the calm fade and the copy simply
+   appears. */
+@media (prefers-reduced-motion: reduce) {
+  .end-screen-veil {
+    animation-duration: 800ms;
+  }
+
+  .end-screen-body {
+    animation: none;
+    opacity: 1;
+  }
+
+  .end-screen-dawn {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Announcer (aria-live region)                                         */
+/* ------------------------------------------------------------------ */
+
+/* Visually hidden but still announced by screen readers. */
+.announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

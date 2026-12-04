@@ -1,0 +1,305 @@
+/* Corridor stage: the fear table, crossfades, flicker, one-shot effects, lunge.
+   Everything is driven by the data attributes the Corridor component sets:
+   [data-fear], [data-visual], [data-trend], [data-calm]. Colours come only
+   from tokens.css. */
+
+/* ------------------------------------------------------------------ */
+/* Stage layout                                                        */
+/* ------------------------------------------------------------------ */
+
+/* Mobile: the stage fills the screen, art crops to cover. */
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--void);
+}
+
+/* Desktop: a centred portrait column (3:4 art), void on both sides. */
+@media (min-width: 768px) {
+  .stage {
+    width: auto;
+    max-width: 100vw;
+    aspect-ratio: 3 / 4;
+    margin-inline: auto;
+  }
+}
+
+/* Every layer fills the stage. */
+.corridor-img,
+.darkness,
+.flicker,
+.vignette,
+.dawn-glow,
+.fx,
+.lunge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Image layers                                                        */
+/* ------------------------------------------------------------------ */
+
+.corridor-img {
+  object-fit: cover;
+  object-position: center 40%;
+  opacity: 0;
+  /* Rise is quicker than the gentle easing back into safety. */
+  transition: opacity 450ms ease-in-out;
+}
+
+/* A falling fear takes its time coming back to the light. */
+.stage[data-trend='down'] .corridor-img {
+  transition-duration: 600ms;
+}
+
+/* Only the image for the current level is visible. */
+.stage[data-visual='0'] .corridor-img[data-level='0'],
+.stage[data-visual='1'] .corridor-img[data-level='1'],
+.stage[data-visual='2'] .corridor-img[data-level='2'],
+.stage[data-visual='3'] .corridor-img[data-level='3'] {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Fear table: darkness, vignette, flicker period                      */
+/* ------------------------------------------------------------------ */
+
+.stage[data-fear='0'] {
+  --darkness: 0;
+  --vignette: 0.15;
+  --flicker-period: 0s;
+}
+
+.stage[data-fear='1'] {
+  --darkness: 0.05;
+  --vignette: 0.3;
+  --flicker-period: 10s; /* within the 8 to 12 s band */
+}
+
+.stage[data-fear='2'] {
+  --darkness: 0.12;
+  --vignette: 0.45;
+  --flicker-period: 5s; /* within the 4 to 6 s band */
+}
+
+.stage[data-fear='3'],
+.stage[data-fear='4'] {
+  --darkness: 0.2;
+  --vignette: 0.6;
+  --flicker-period: 2.2s; /* within the 1.5 to 3 s band */
+}
+
+/* ------------------------------------------------------------------ */
+/* Overlays                                                            */
+/* ------------------------------------------------------------------ */
+
+.darkness {
+  background: var(--void);
+  opacity: var(--darkness, 0);
+}
+
+.vignette {
+  background: radial-gradient(
+    ellipse at center 40%,
+    transparent 45%,
+    var(--void) 100%
+  );
+  opacity: var(--vignette, 0.15);
+}
+
+/* Lamp "breathing" at fear 0: opacity within 3 percent over 6 s. */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.97;
+  }
+}
+
+.stage[data-fear='0'] .corridor-img[data-level='0'] {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+/* Flicker: one dip to 0.78 per period, well under the 3-per-second limit.
+   The layer fades the whole scene toward the void for the dip. */
+@keyframes flicker-dip {
+  0% {
+    opacity: 0;
+  }
+  1% {
+    opacity: 0.22;
+  }
+  3% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.flicker {
+  background: var(--void);
+  opacity: 0;
+}
+
+.stage:not([data-fear='0']):not([data-fear='4']):not([data-calm='true']) .flicker {
+  animation: flicker-dip var(--flicker-period, 10s) infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* One-shot effects, remounted per answer                              */
+/* ------------------------------------------------------------------ */
+
+/* Wrong answer: the darkness jumps +0.35 over 120 ms, then settles over
+   400 ms (hold to 23 percent of the 520 ms total). */
+@keyframes darkness-jump {
+  0% {
+    opacity: calc(var(--darkness, 0.05) + 0.35);
+  }
+  23% {
+    opacity: calc(var(--darkness, 0.05) + 0.35);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.fx-dip {
+  background: var(--void);
+  animation: darkness-jump 520ms ease-out;
+}
+
+/* Wrong answer: the stage shakes 6 px horizontally for 180 ms. */
+@keyframes stage-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+.stage.shaking {
+  animation: stage-shake 180ms ease-in-out;
+}
+
+/* Right answer: a faint lamp wash fades in and out over 400 ms. */
+@keyframes lamp-wash {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.12;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.fx-wash {
+  background: var(--lamp);
+  animation: lamp-wash 400ms ease-in-out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Dawn glow                                                           */
+/* ------------------------------------------------------------------ */
+
+/* Hidden until the survived screen (task 12) reveals it. */
+.dawn-glow {
+  background: linear-gradient(
+    215deg,
+    var(--dawn-2) 0%,
+    var(--dawn-1) 45%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+
+/* The survived end screen: the glow grows and the stage brightens to
+   1.1. The ghost is already gone (the component forces visual level 0). */
+.stage[data-end='dawn'] .dawn-glow {
+  opacity: 1;
+}
+
+.stage[data-end='dawn'] .corridor-img {
+  filter: brightness(1.1);
+  transition: filter 1.2s ease-in-out, opacity 450ms ease-in-out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Lunge (fear 4)                                                      */
+/* ------------------------------------------------------------------ */
+
+/* The close image scales 1 to 1.35 over 400 ms, then the lunge cuts to
+   black. This is the only jumpscare. */
+.lunge {
+  background: var(--void);
+  opacity: 0;
+  transition: opacity 400ms ease-in;
+}
+
+.stage[data-fear='4'] .lunge {
+  opacity: 1;
+}
+
+.stage[data-fear='4']:not([data-calm='true']) .corridor-img[data-level='3'] {
+  transform: scale(1.35);
+  transition: transform 400ms ease-in;
+}
+
+/* ------------------------------------------------------------------ */
+/* Calm mode and reduced motion                                        */
+/* ------------------------------------------------------------------ */
+
+/* Calm mode: no flicker, shake or lunge; crossfades stay. */
+.stage[data-calm='true'] .flicker,
+.stage[data-calm='true'] .shaking,
+.stage[data-calm='true'].shaking {
+  animation: none;
+}
+
+/* In calm mode the possession becomes an 800 ms fade to black. */
+.stage[data-calm='true'][data-fear='4'] .lunge {
+  transition-duration: 800ms;
+}
+
+/* The browser-level preference gets the same treatment as calm mode. */
+@media (prefers-reduced-motion: reduce) {
+  .flicker,
+  .stage.shaking {
+    animation: none;
+  }
+
+  .stage[data-fear='4'] .lunge {
+    transition-duration: 800ms;
+  }
+
+  .stage[data-fear='4'] .corridor-img[data-level='3'] {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Lower third: reserved for the question card (task 8)                */
+/* ------------------------------------------------------------------ */
+
+.stage-lower {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 33%;
+  pointer-events: none;
+}

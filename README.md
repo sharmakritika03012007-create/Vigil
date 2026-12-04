@@ -1,75 +1,47 @@
-# React + TypeScript + Vite
+# Vigil
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A browser maths-practice game built for Kiroween 2026 (category: Costume Contest). The player stands in a first-person haunted corridor while the Examiner, a ghost, quizzes them. Wrong answers darken the corridor and bring the ghost closer; right answers bring the light back.
 
-Currently, two official plugins are available:
+## Install
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requires Node 20+. Clone the repo, then:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Run (development)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm run dev
 ```
+
+## Test
+
+```sh
+npm run test
+```
+
+Also available:
+
+```sh
+npm run lint
+npm run validate:questions   # structure check on src/data/questions.json
+npm run check:tokens         # no raw hex colours outside src/styles/tokens.css
+```
+
+## Deploy
+
+Vercel static deploy of the `main` branch. No server, no API routes, no environment variables.
+
+1. Push `main` to the remote.
+2. In Vercel, import the repo with the Vite preset (build `npm run build`, output `dist`).
+
+Live URL: **LIVE_URL_PLACEHOLDER** (fill in after the first deploy).
+
+## Notes
+
+- How Kiro was used during the build is logged in [KIRO_NOTES.md](KIRO_NOTES.md).
+- The corridor art in `public/images/` is AI-generated and was created during the submission period.
+- Questions are adapted from past JEE Main papers.
+- Licence: MIT — see [LICENSE](LICENSE).
