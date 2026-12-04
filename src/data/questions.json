@@ -1,0 +1,82 @@
+[
+  {
+    "id": "n1-q1",
+    "night": 1,
+    "topic": "Line in 3D",
+    "type": "choice",
+    "prompt": "If the image of the point (4, 4, 3) in the line (x − 1)/2 = (y − 2)/1 = (z − 1)/3 is (α, β, γ), then α + β + γ is equal to",
+    "options": ["9", "12", "7", "8"],
+    "answerIndex": 0,
+    "explanation": "Put a general point (1 + 2t, 2 + t, 1 + 3t) on the line and make the segment from (4, 4, 3) to it perpendicular to the direction (2, 1, 3): this gives t = 1, so the foot is (3, 3, 4). The image is 2 × foot − point = (2, 2, 5), so the sum is 9. Stopping at the foot (sum 10) is the common mistake."
+  },
+  {
+    "id": "n1-q2",
+    "night": 1,
+    "topic": "Inverse trigonometry",
+    "type": "choice",
+    "prompt": "cos(sin⁻¹(3/5) + sin⁻¹(5/13) + sin⁻¹(33/65)) is equal to:",
+    "options": ["1", "0", "32/65", "33/65"],
+    "answerIndex": 1,
+    "explanation": "Call the angles A, B, C. Then cos(A + B) = 33/65 and sin(A + B) = 56/65, while cos C = 56/65 and sin C = 33/65. So cos(A + B + C) = (33/65)(56/65) − (56/65)(33/65) = 0, because the three angles add up to 90°; a common slip is mixing up the sign in the compound-angle formula."
+  },
+  {
+    "id": "n1-q3",
+    "night": 1,
+    "topic": "Coordinate geometry in 3D",
+    "type": "choice",
+    "prompt": "Let A(x, y, z) be a point in the xy-plane that is equidistant from the three points (0, 3, 2), (2, 0, 3) and (0, 0, 1). Let B = (1, 4, −1) and C = (2, 0, −2). Among the statements (S1): △ABC is an isosceles right-angled triangle, and (S2): the area of △ABC is 9√2/2,",
+    "options": ["Both are true", "Only (S2) is true", "Only (S1) is true", "Both are false"],
+    "answerIndex": 2,
+    "explanation": "In the xy-plane z = 0, and equating distances to (0, 0, 1) and to the other two points gives y = 2 and x = 3, so A = (3, 2, 0). The vector from A to B is (−2, 2, −1) and from A to C is (−1, −2, −2): both have length 3 and their dot product is 0, so (S1) is true. The area is ½ × 3 × 3 = 9/2, not 9√2/2, so (S2) is false (a common slip is treating BC = 3√2 as a leg)."
+  },
+  {
+    "id": "n1-q4",
+    "night": 1,
+    "topic": "Area under curves",
+    "type": "choice",
+    "prompt": "The area (in sq. units) of the region {(x, y) : 0 ≤ y ≤ 2|x| + 1, 0 ≤ y ≤ x² + 1, |x| ≤ 3} is",
+    "options": ["80/3", "64/3", "32/3", "17/3"],
+    "answerIndex": 1,
+    "explanation": "The height is the smaller of 2|x| + 1 and x² + 1, and the region is symmetric about the y-axis, so double the area for 0 ≤ x ≤ 3. On [0, 2] the parabola x² + 1 is lower (area 14/3) and on [2, 3] the line 2x + 1 is lower (area 6), so the total is 2(14/3 + 6) = 64/3. Using just one curve for the whole interval is the common mistake."
+  },
+  {
+    "id": "n1-q5",
+    "night": 1,
+    "topic": "Modulus equations",
+    "type": "choice",
+    "prompt": "The sum of the squares of all the roots of the equation x² + |2x − 3| − 4 = 0 is",
+    "options": ["3(3 − √2)", "6(3 − √2)", "6(2 − √2)", "3(2 − √2)"],
+    "answerIndex": 2,
+    "explanation": "Split at x = 3/2. For x ≥ 3/2, x² + 2x − 7 = 0 gives x = −1 + 2√2 (the other root is rejected), and for x < 3/2, x² − 2x − 1 = 0 gives x = 1 − √2 (1 + √2 is rejected). The squares add up to (9 − 4√2) + (3 − 2√2) = 6(2 − √2); forgetting to reject roots that fall outside each case is the common mistake."
+  },
+  {
+    "id": "n1-q6",
+    "night": 1,
+    "topic": "Arithmetic progressions",
+    "type": "choice",
+    "prompt": "Let Tr be the r-th term of an A.P. If for some m, Tm = 1/25, T25 = 1/20, and 20 × (T1 + T2 + … + T25) = 13, then 5m × (Tm + T(m+1) + … + T(2m)) is equal to",
+    "options": ["98", "126", "142", "112"],
+    "answerIndex": 1,
+    "explanation": "The sum of the first 25 terms is 25 × T13 = 13/20, so T13 = 13/500; with T25 = 25/500 this gives d = 1/500 = a, so Tr = r/500 and Tm = 1/25 gives m = 20. Then 5m × (T20 + … + T40) = 100 × (20 + 21 + … + 40)/500 = 630/5 = 126. A common slip is counting 20 terms instead of 21 in the sum from 20 to 40."
+  },
+  {
+    "id": "n2-q1",
+    "night": 2,
+    "topic": "Functional equations",
+    "type": "choice",
+    "prompt": "Let f be a function from the real numbers to the real numbers defined by f(x) = (2 + 3a)x² + ((a + 2)/(a − 1))x + b, a ≠ 1. If f(x + y) = f(x) + f(y) + 1 − (2/7)xy, then the value of 28 × (|f(1)| + |f(2)| + |f(3)| + |f(4)| + |f(5)|) is",
+    "options": ["545", "715", "735", "675"],
+    "answerIndex": 3,
+    "explanation": "Comparing f(x + y) − f(x) − f(y) = 2(2 + 3a)xy − b with 1 − (2/7)xy gives b = −1 and 2 + 3a = −1/7, so a = −5/7 and f(x) = −x²/7 − (3/4)x − 1. Every f(i) is negative for i ≥ 1, so |f(i)| = i²/7 + 3i/4 + 1, and 28 times the sum for i = 1 to 5 is 220 + 315 + 140 = 675. A common mistake is dropping the absolute value and adding up the negative values."
+  },
+  {
+    "id": "n2-q2",
+    "night": 2,
+    "topic": "Parabola",
+    "type": "choice",
+    "prompt": "Let ABCD be a trapezium whose vertices lie on the parabola y² = 4x. The sides AD and BC are parallel to the y-axis. If the diagonal AC has length 25/4 and passes through the point (1, 0), then the area of ABCD is",
+    "options": ["75/4", "25/2", "125/8", "75/8"],
+    "answerIndex": 0,
+    "explanation": "Points on y² = 4x are (t², 2t) and the focus is (1, 0), so AC is a focal chord with parameters t and −1/t and length (t + 1/t)² = 25/4, giving t = 2: A = (4, 4) and C = (1/4, −1). Then D = (4, −4) and B = (1/4, 1), so the parallel sides are AD = 8 and BC = 2, and they are 15/4 apart. The area is ½ × (8 + 2) × 15/4 = 75/4; a common mistake is using the diagonal length 25/4 as a side."
+  }
+]

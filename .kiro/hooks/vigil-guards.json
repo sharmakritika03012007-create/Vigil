@@ -1,0 +1,21 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate questions on save",
+      "description": "Runs the question validator whenever the agent saves src/data/questions.json, so a duplicate id, bad answer index or malformed option list is caught immediately instead of at play time.",
+      "trigger": "PostFileSave",
+      "matcher": "src[\\\\/]data[\\\\/]questions\\.json$",
+      "action": { "type": "command", "command": "node scripts/validate-questions.mjs" },
+      "timeout": 20
+    },
+    {
+      "name": "Design tokens guard",
+      "description": "Runs after the agent saves a CSS or TSX file and fails if a raw hex colour appears anywhere outside src/styles/tokens.css, enforcing the design-system rule that all colours come from tokens.",
+      "trigger": "PostFileSave",
+      "matcher": "src[\\\\/].*\\.(css|tsx)$",
+      "action": { "type": "command", "command": "node scripts/check-tokens.mjs" },
+      "timeout": 20
+    }
+  ]
+}
